@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stock Market Monitor</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <span class="logo">📈 Stock Monitor</span>
+      <span id="last-refresh" class="last-refresh"></span>
+      <button class="btn btn-sm" id="refresh-btn" onclick="refreshAll()">Refresh</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Add Stock -->
+    <section class="card">
+      <h2>Add Stock</h2>
+      <form id="add-stock-form" onsubmit="addStock(event)">
+        <input id="stock-input" type="text" placeholder="e.g. AAPL, TSLA, MSFT" autocomplete="off" />
+        <button class="btn btn-primary" type="submit">Add</button>
+      </form>
+      <p id="add-error" class="error-msg hidden"></p>
+    </section>
+
+    <!-- Watchlist -->
+    <section class="card">
+      <h2>Watchlist</h2>
+      <div id="watchlist-container">
+        <p class="empty-msg">No stocks yet. Add one above.</p>
+      </div>
+    </section>
+
+    <!-- Alerts -->
+    <section class="card">
+      <h2>Price Alerts</h2>
+      <form id="add-alert-form" onsubmit="addAlert(event)">
+        <select id="alert-symbol">
+          <option value="">Select stock…</option>
+        </select>
+        <select id="alert-condition">
+          <option value="above">rises above</option>
+          <option value="below">falls below</option>
+        </select>
+        <input id="alert-target" type="number" step="0.01" placeholder="Target price ($)" />
+        <button class="btn btn-primary" type="submit">Set Alert</button>
+      </form>
+      <p id="alert-error" class="error-msg hidden"></p>
+      <div id="alerts-container">
+        <p class="empty-msg">No alerts set.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
